@@ -1,0 +1,22 @@
+# 本地运行工具与依赖缓存（不上传）
+.tools/
+
+# 敏感配置与本地运行数据（严格忽略，防止泄露 API Key）
+ai-agent/.env
+ai-agent/agent_memory.db
+ai-agent/__pycache__/
+*.pyc
+
+# 其他无关压缩包与项目
+AI-health-doctor*
+*.zip
+
+# Java / Maven 编译产物与 IDE 文件
+newbee-mall-master/target/
+*.class
+*.log
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db

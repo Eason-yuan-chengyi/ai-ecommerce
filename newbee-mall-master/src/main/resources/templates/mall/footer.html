@@ -1,0 +1,37 @@
+<!-- Copyright (c) 2019-2020 十三 all rights reserved. -->
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<div class="site-footer" th:fragment="footer-fragment">
+    <div class="modern-footer-inner">
+        <div class="footer-promises">
+            <div class="promise-item">
+                <span class="promise-badge">正</span>
+                <span>官方直采 · 100% 正品保障</span>
+            </div>
+            <div class="promise-item">
+                <span class="promise-badge">快</span>
+                <span>顺丰直发 · 极速送达</span>
+            </div>
+            <div class="promise-item">
+                <span class="promise-badge">退</span>
+                <span>7 天无理由 · 安心售后</span>
+            </div>
+            <div class="promise-item">
+                <span class="promise-badge">优</span>
+                <span>严选好物 · 品质生活</span>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div>© 2026 星选优品 StarMall · 品质生活电商平台</div>
+            <div>
+                <a th:href="@{/index}">商城首页</a>
+                <a th:href="@{/search?keyword=}">全部商品</a>
+                <a th:href="@{/orders}">我的订单</a>
+                <a th:href="@{/admin}">后台管理</a>
+            </div>
+        </div>
+    </div>
+    <link rel="stylesheet" th:href="@{/mall/styles/ai-agent-widget.css}">
+    <script th:src="@{/mall/js/ai-agent-widget.js}"></script>
+</div>
+</html>

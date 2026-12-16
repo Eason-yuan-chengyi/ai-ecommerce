@@ -1,0 +1,91 @@
+<!-- Copyright (c) 2019-2020 十三 all rights reserved. -->
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head-fragment(title,path)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title != null ? title : '星选优品 · StarMall'}">星选优品 · StarMall</title>
+    <link rel="stylesheet" th:href="@{/mall/css/swiper-bundle.min.css}">
+    <link rel="stylesheet" th:href="@{/mall/css/iconfont.css}">
+    <link rel="stylesheet" th:href="@{/mall/css/common.css}">
+    <link rel="stylesheet" th:href="@{/mall/styles/header.css}">
+    <link rel="stylesheet" th:href="@{'/mall/styles/'+${path}+'.css'}">
+    <link rel="stylesheet" th:href="@{/admin/plugins/sweetalert2/sweetalert2.min.css}"/>
+    <link rel="stylesheet" th:href="@{/mall/styles/modern-theme.css}">
+    <meta name="keywords" content="星选优品,StarMall,品质生活,数码家电,精选好物" />
+    <meta name="description" content="星选优品 StarMall — 严选品质数码、潮流穿搭与精致生活好物，带来流畅愉悦的线上购物体验。"/>
+</head>
+<nav id="nav" th:fragment="nav-fragment">
+    <div class="banner_x center">
+        <div style="display:flex;align-items:center;">
+            <a th:href="@{/index}" class="logo">
+                <span class="brand-mark">S</span>
+                <span class="brand-text-wrap">
+                    <span class="brand-title">星选优品</span>
+                    <span class="brand-sub">STARMALL</span>
+                </span>
+            </a>
+            <div class="nav-quick-links">
+                <a th:href="@{/index}">首页</a>
+                <a th:href="@{/search?keyword=手机}">旗舰手机</a>
+                <a th:href="@{/search?keyword=耳机}">声学耳机</a>
+                <a th:href="@{/search?keyword=电脑}">电脑平板</a>
+                <a th:href="@{/search?keyword=口红}">美妆护肤</a>
+            </div>
+        </div>
+        <div class="fr">
+            <div class="search">
+                <input class="text" type="text" id="keyword" placeholder="搜索手机、耳机、精选好物..." autocomplete="off"
+                       onkeydown="if(event.keyCode===13){search();}">
+                <div class="search_hot">
+                </div>
+            </div>
+            <div class="button iconfont icon-search" onclick="search()"></div>
+        </div>
+    </div>
+</nav>
+<header id="header" th:fragment="header-fragment">
+    <div class="center">
+        <ul class="fl">
+            <li><a th:href="@{/index}">星选优品首页</a></li>
+            <li><a th:href="@{/search?keyword=}">全部商品</a></li>
+            <li><a th:href="@{/admin}">商家后台管理</a></li>
+        </ul>
+        <div class="fr">
+            <th:block th:unless="${session.newBeeMallUser==null}">
+                <div class="user">
+                    <ul class="selector">
+                        <li>
+                            <a th:href="@{/personal}">个人中心</a>
+                        </li>
+                        <li>
+                            <a th:href="@{/orders}">我的订单</a>
+                        </li>
+                        <li>
+                            <a th:href="@{/logout}">退出登录</a>
+                        </li>
+                    </ul>
+                    <a href="##" class="username">
+                        <th:block th:text="${session.newBeeMallUser.nickName}"></th:block>
+                        <i class="iconfont icon-down"></i>
+                    </a>
+                </div>
+                <div class="shopcart">
+                    <a th:href="@{/shop-cart}" style="color: white;"><i class="iconfont icon-cart"></i>
+                        购物车 (<th:block th:text="${session.newBeeMallUser.shopCartItemCount}"></th:block>)</a>
+                </div>
+            </th:block>
+            <th:block th:if="${session.newBeeMallUser==null}">
+                <ul class="login">
+                    <li><a th:href="@{/login}">登录</a></li>
+                    <li><a th:href="@{/register}">免费注册</a></li>
+                </ul>
+                <div class="shopcart">
+                    <a th:href="@{/login}" style="color: white;"><i class="iconfont icon-cart"></i>
+                        购物车 (0)</a>
+                </div>
+            </th:block>
+        </div>
+    </div>
+</header>
+</html>
